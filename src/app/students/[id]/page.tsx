@@ -14,7 +14,7 @@ function getDevice() {
   }
   if (/Mac/.test(ua)) return "Mac";
   if (/Windows/.test(ua)) return "Windows PC";
-  return "\u672a\u77e5\u8bbe\u5907";
+  return "未知设备";
 }
 
 export default function StudentDetail() {
@@ -86,7 +86,7 @@ export default function StudentDetail() {
         <div className="flex items-start justify-between">
           <div>
             <h1 className="text-2xl font-bold">{student.name}</h1>
-            {student.phone && <p className="text-gray-500 mt-1">{"\ud83d\udcde"} {student.phone}</p>}
+            {student.phone && <p className="text-gray-500 mt-1">{"📞"} {student.phone}</p>}
             <p className="text-xs text-gray-400 mt-1">
               创建于 {new Date(student.created_at).toLocaleDateString("zh-CN")}
             </p>
