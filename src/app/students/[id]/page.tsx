@@ -4,6 +4,19 @@ import { useRouter, useParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import type { Student, ClassLog } from "@/lib/types";
 
+function getDevice() {
+  const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
+  if (/iPhone/.test(ua)) return "iPhone";
+  if (/iPad/.test(ua)) return "iPad";
+  if (/Android/.test(ua)) {
+    const match = ua.match(/Android.*;\s*(.*?)\s*Build/);
+    return match ? match[1] : "Android";
+  }
+  if (/Mac/.test(ua)) return "Mac";
+  if (/Windows/.test(ua)) return "Windows PC";
+  return "\u672a\u77e5\u8bbe\u5907";
+}
+
 export default function StudentDetail() {
   const router = useRouter();
   const params = useParams();
@@ -154,7 +167,7 @@ export default function StudentDetail() {
                   <span className="ml-2 font-semibold">
                     {log.type === "add" ? "+" : "-"}{log.amount} 次
                   </span>
-                  {log.note && <span className="ml-2 text-gray-500 text-sm">{log.note}</span>}
+                  {log.note && <span className="ml-2 text-gray-500 text-sm">{log.note}</span>}{(log as any).device && <span className="ml-1 text-xs text-gray-400">({(log as any).device})</span>}
                 </div>
                 <span className="text-xs text-gray-400">
                   {new Date(log.created_at).toLocaleString("zh-CN")}
